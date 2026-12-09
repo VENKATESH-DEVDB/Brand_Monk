@@ -5,8 +5,6 @@
      Data: Categories & 22 Services (preserved from Brand Monk AI)
      ------------------------------------------------------------------------ */
   const CATEGORIES = [
-    { id: "All", label: "All services" },
-    { id: "Agents", label: "AI agents" },
     { id: "Automation", label: "Automation" },
     { id: "Content", label: "Content & video" },
     { id: "Build", label: "Build & data" },
@@ -37,8 +35,6 @@
     { cat: "Training", title: "Team AI workshops", blurb: "Hands-on sessions so your team uses AI well, every day.", interest: "Team training" },
     { cat: "Training", title: "FDE course", blurb: "Our 6-month programme to become a Forward Deployed AI Engineer.", interest: "Team training" },
   ];
-
-  const GREETINGS = ["Hi!", "Vanakkam!", "Hello!"];
 
   /* ------------------------------------------------------------------------
      Pixel Robot Builder ("Talk soon." mascot used as the main robot)
@@ -128,74 +124,114 @@
   /* ------------------------------------------------------------------------
      Mount & Animate Robots
      ------------------------------------------------------------------------ */
-  const heroMount = document.getElementById("heroRobotMount");
   const spotlightMount = document.getElementById("spotlightRobotMount");
   const footerMount = document.getElementById("footerPixelRobot");
-  const heroRobotBtn = document.getElementById("heroRobotBtn");
   const spotlightRobotBtn = document.getElementById("spotlightRobotBtn");
-  const heroBubble = document.getElementById("heroBubble");
+  const introLoader = document.getElementById("introLoader");
+  const introRobotMount = document.getElementById("introRobotMount");
 
-  const heroRobot = createPixelRobotSVG({ waving: true, interactive: true });
   const spotlightRobot = createPixelRobotSVG({ waving: false, interactive: true });
   const footerRobot = createPixelRobotSVG({ waving: false, interactive: false });
+  const introRobot = createPixelRobotSVG({ waving: false, interactive: true });
+  introRobot.classList.add("intro-robot");
 
-  if (heroMount) heroMount.appendChild(heroRobot);
   if (spotlightMount) spotlightMount.appendChild(spotlightRobot);
   if (footerMount) footerMount.appendChild(footerRobot);
+  if (introRobotMount) introRobotMount.appendChild(introRobot);
 
-  // Periodic natural blink
-  function scheduleBlink(robotEl) {
-    if (!robotEl) return;
-    const delay = 2200 + Math.random() * 2400;
-    setTimeout(() => {
-      robotEl.classList.add("is-blinking");
-      setTimeout(() => {
-        robotEl.classList.remove("is-blinking");
-        scheduleBlink(robotEl);
-      }, 150);
-    }, delay);
-  }
-  scheduleBlink(heroRobot);
-  scheduleBlink(spotlightRobot);
-
-  // Hero bubble & poke interaction
-  let pokeCount = 0;
-  let bubbleTimer = null;
-
-  function showGreetingBubble() {
-    if (!heroBubble) return;
-    heroBubble.textContent = GREETINGS[pokeCount % GREETINGS.length];
-    heroBubble.classList.add("is-on");
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => {
-      heroBubble.classList.remove("is-on");
-    }, 2200);
-  }
-
-  // Show initial greeting briefly after load
-  setTimeout(showGreetingBubble, 850);
-
-  function triggerPoke(robotEl, withBubble = false) {
-    if (!robotEl) return;
-    robotEl.classList.remove("is-poked");
-    void robotEl.offsetWidth; // reflow to restart animation
-    robotEl.classList.add("is-poked");
-    if (withBubble) {
-      pokeCount += 1;
-      showGreetingBubble();
+  if (introLoader) {
+    const skipIntro = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || document.visibilityState === "hidden";
+    if (skipIntro) {
+      introLoader.hidden = true;
+    } else {
+      let introFinished = false;
+      const finishIntro = () => {
+        if (introFinished) return;
+        introFinished = true;
+        introLoader.classList.add("is-exiting");
+        window.setTimeout(() => { introLoader.hidden = true; }, 440);
+      };
+      introRobot.addEventListener("animationend", finishIntro, { once: true });
+      window.setTimeout(() => {
+        introLoader.classList.add("is-animating");
+        window.setTimeout(finishIntro, 2000);
+      }, 80);
     }
   }
 
-  heroRobotBtn?.addEventListener("click", () => triggerPoke(heroRobot, true));
-  spotlightRobotBtn?.addEventListener("click", () => triggerPoke(spotlightRobot, false));
-
-  function updateSpotlightGaze(indexInFiltered) {
-    const eyes = spotlightRobot?.querySelector(".robot-eyes-group");
-    if (!eyes) return;
-    const dir = indexInFiltered < 0 ? 0 : (indexInFiltered % 3) - 1; // -1, 0, 1
-    eyes.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
-    eyes.style.transform = `translateX(${dir * 0.65}px)`;
+  function scheduleBlink(robotEl) {
+    if (!robotEl) return;
+    window.setTimeout(() => {
+      robotEl.classList.add("is-blinking");
+      window.setTimeout(() => {
+        robotEl.classList.remove("is-blinking");
+        scheduleBlink(robotEl);
+      }, 150);
+    }, 2200 + Math.random() * 2400);
   }
+  scheduleBlink(spotlightRobot);
+
+  function triggerPoke(robotEl) {
+    if (!robotEl) return;
+    robotEl.classList.remove("is-poked");
+    void robotEl.offsetWidth;
+    robotEl.classList.add("is-poked");
+  }
+  spotlightRobotBtn?.addEventListener("click", () => triggerPoke(spotlightRobot));
+
+  const demoThread = document.getElementById("demoThread");
+  const demoStatus = document.getElementById("demoStatus");
+  const sendTestEnquiry = document.getElementById("sendTestEnquiry");
+  const demoButtonLabel = sendTestEnquiry?.querySelector("span");
+  const DEMO_MESSAGES = [
+    { type: "visitor", text: "Hi, I need a demo for automating our appointment enquiries. We get around 40 a day." },
+    { type: "agent", text: "Happy to help. Are those enquiries coming through WhatsApp, your website, or both?" },
+    { type: "visitor", text: "Mostly WhatsApp. Could someone show us how it would work?" },
+    { type: "agent", text: "Absolutely. I have the workflow and volume noted. I can hold a 15-minute walkthrough for Tuesday at 10:30." },
+  ];
+
+  function addDemoMessage(message) {
+    if (!demoThread) return;
+    const bubble = document.createElement("div");
+    bubble.className = `demo-message is-${message.type}`;
+    bubble.textContent = message.text;
+    const time = document.createElement("small");
+    time.textContent = message.type === "agent" ? "Brand Monk Assistant" : "New enquiry";
+    bubble.appendChild(time);
+    demoThread.appendChild(bubble);
+    demoThread.scrollTop = demoThread.scrollHeight;
+  }
+
+  function runDemoConversation() {
+    if (!demoThread || !sendTestEnquiry || !demoButtonLabel) return;
+    if (!sendTestEnquiry.disabled && demoButtonLabel.textContent === "Try another sample") {
+      demoThread.querySelectorAll(".demo-message").forEach((message) => message.remove());
+      if (demoStatus) demoStatus.textContent = "A complete lead handoff, in about 2 seconds.";
+      demoButtonLabel.textContent = "Send test enquiry";
+      return;
+    }
+
+    demoThread.querySelector(".demo-intro")?.remove();
+    sendTestEnquiry.disabled = true;
+    sendTestEnquiry.setAttribute("aria-busy", "true");
+    if (demoStatus) demoStatus.textContent = "Qualifying the enquiry and checking availability...";
+    if (demoButtonLabel) demoButtonLabel.textContent = "Working...";
+
+    DEMO_MESSAGES.forEach((message, index) => {
+      window.setTimeout(() => {
+        addDemoMessage(message);
+        if (index === DEMO_MESSAGES.length - 1) {
+          sendTestEnquiry.disabled = false;
+          sendTestEnquiry.removeAttribute("aria-busy");
+          demoButtonLabel.textContent = "Try another sample";
+          if (demoStatus) demoStatus.textContent = "Lead qualified · Tuesday, 10:30 walkthrough proposed.";
+        }
+      }, index * 560);
+    });
+  }
+
+  sendTestEnquiry?.addEventListener("click", runDemoConversation);
 
   /* ------------------------------------------------------------------------
      Services Interactive Filtering & Spotlight
@@ -209,35 +245,37 @@
   const spotlightCatEl = document.getElementById("spotlightCat");
   const spotlightTitleEl = document.getElementById("spotlightTitle");
   const spotlightBlurbEl = document.getElementById("spotlightBlurb");
-  const spotlightAskBtn = document.getElementById("spotlightAskBtn");
-  const fdeApplyBtn = document.getElementById("fdeApplyBtn");
-  const interestSelect = document.getElementById("c-interest");
 
-  // Default to index 0 ("AI chatbots")
+  function updateSpotlightGaze(indexInFiltered) {
+    const eyes = spotlightRobot?.querySelector(".robot-eyes-group");
+    if (!eyes) return;
+    const direction = indexInFiltered < 0 ? 0 : (indexInFiltered % 3) - 1;
+    eyes.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+    eyes.style.transform = `translateX(${direction * 0.65}px)`;
+  }
+
   let activeCategory = "All";
   let searchQuery = "";
   let activeServiceIndex = 0;
 
   function getFilteredServices() {
-    const q = searchQuery.trim().toLowerCase();
-    return SERVICES.map((s, i) => ({ ...s, idx: i })).filter((s) => {
-      const catOk = activeCategory === "All" || s.cat === activeCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        s.title.toLowerCase().includes(q) ||
-        s.blurb.toLowerCase().includes(q) ||
-        s.cat.toLowerCase().includes(q)
-      );
+    const query = searchQuery.trim().toLowerCase();
+    return SERVICES.map((service, index) => ({ ...service, idx: index })).filter((service) => {
+      const categoryMatches = activeCategory === "All" || service.cat === activeCategory;
+      if (!categoryMatches) return false;
+      if (!query) return true;
+      return service.title.toLowerCase().includes(query)
+        || service.blurb.toLowerCase().includes(query)
+        || service.cat.toLowerCase().includes(query);
     });
   }
 
   function updateSpotlight(animate = true) {
-    const item = SERVICES[activeServiceIndex] || SERVICES[0];
-    const catObj = CATEGORIES.find((c) => c.id === item.cat);
-    if (spotlightCatEl) spotlightCatEl.textContent = (catObj ? catObj.label : item.cat).toUpperCase();
-    if (spotlightTitleEl) spotlightTitleEl.textContent = item.title;
-    if (spotlightBlurbEl) spotlightBlurbEl.textContent = item.blurb;
+    const service = SERVICES[activeServiceIndex] || SERVICES[0];
+    const category = CATEGORIES.find((entry) => entry.id === service.cat);
+    if (spotlightCatEl) spotlightCatEl.textContent = (category ? category.label : service.cat).toUpperCase();
+    if (spotlightTitleEl) spotlightTitleEl.textContent = service.title;
+    if (spotlightBlurbEl) spotlightBlurbEl.textContent = service.blurb;
 
     if (animate && spotlightContentEl) {
       spotlightContentEl.classList.remove("bm-spotlight-swap");
@@ -245,52 +283,48 @@
       spotlightContentEl.classList.add("bm-spotlight-swap");
     }
 
-    const visibleList = getFilteredServices();
-    const pos = visibleList.findIndex((s) => s.idx === activeServiceIndex);
-    updateSpotlightGaze(pos);
+    const visibleServices = getFilteredServices();
+    updateSpotlightGaze(visibleServices.findIndex((entry) => entry.idx === activeServiceIndex));
   }
 
   function renderFilters() {
     if (!filtersEl) return;
     filtersEl.innerHTML = "";
-    CATEGORIES.forEach((cat) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-tab";
-      btn.textContent = cat.label;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-pressed", String(cat.id === activeCategory));
-      btn.addEventListener("click", () => {
-        activeCategory = cat.id;
+    CATEGORIES.forEach((category) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-tab";
+      button.textContent = category.label;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-pressed", String(category.id === activeCategory));
+      button.addEventListener("click", () => {
+        activeCategory = category.id;
         const filtered = getFilteredServices();
-        if (filtered.length > 0 && !filtered.some((s) => s.idx === activeServiceIndex)) {
+        if (filtered.length && !filtered.some((service) => service.idx === activeServiceIndex)) {
           activeServiceIndex = filtered[0].idx;
         }
         renderFilters();
         renderServicesGrid();
         updateSpotlight();
       });
-      filtersEl.appendChild(btn);
+      filtersEl.appendChild(button);
     });
   }
 
   function renderServicesGrid() {
     if (!gridEl) return;
     gridEl.innerHTML = "";
-
     const filtered = getFilteredServices();
-    if (servicesEmptyEl) {
-      servicesEmptyEl.hidden = filtered.length > 0;
-    }
+    if (servicesEmptyEl) servicesEmptyEl.hidden = filtered.length > 0;
 
-    filtered.forEach((service, posIndex) => {
-      const isSelected = service.idx === activeServiceIndex;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "service-card bm-card-slide";
-      btn.style.setProperty("--card-i", String(posIndex));
-      btn.setAttribute("aria-pressed", String(isSelected));
-      btn.innerHTML = `
+    filtered.forEach((service, position) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "service-card bm-card-slide";
+      button.style.setProperty("--card-i", String(position));
+      button.style.setProperty("--card-swing", position % 2 === 0 ? "1.25deg" : "-1.25deg");
+      button.setAttribute("aria-pressed", String(service.idx === activeServiceIndex));
+      button.innerHTML = `
         <span class="service-num">${String(service.idx + 1).padStart(2, "0")}</span>
         <span class="service-card-body">
           <span class="service-card-title">${service.title}</span>
@@ -301,15 +335,14 @@
       const selectService = () => {
         if (activeServiceIndex === service.idx) return;
         activeServiceIndex = service.idx;
-        gridEl.querySelectorAll(".service-card").forEach((el) => el.setAttribute("aria-pressed", "false"));
-        btn.setAttribute("aria-pressed", "true");
+        gridEl.querySelectorAll(".service-card").forEach((item) => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
         updateSpotlight();
       };
-
-      btn.addEventListener("mouseenter", selectService);
-      btn.addEventListener("focus", selectService);
-      btn.addEventListener("click", selectService);
-      gridEl.appendChild(btn);
+      button.addEventListener("mouseenter", selectService);
+      button.addEventListener("focus", selectService);
+      button.addEventListener("click", selectService);
+      gridEl.appendChild(button);
     });
   }
 
@@ -317,7 +350,7 @@
     searchQuery = searchInputEl.value || "";
     if (searchClearEl) searchClearEl.hidden = !searchQuery.trim();
     const filtered = getFilteredServices();
-    if (filtered.length > 0 && !filtered.some((s) => s.idx === activeServiceIndex)) {
+    if (filtered.length && !filtered.some((service) => service.idx === activeServiceIndex)) {
       activeServiceIndex = filtered[0].idx;
       updateSpotlight();
     }
@@ -331,19 +364,6 @@
     searchClearEl.hidden = true;
     renderServicesGrid();
     searchInputEl.focus();
-  });
-
-  spotlightAskBtn?.addEventListener("click", () => {
-    const item = SERVICES[activeServiceIndex];
-    if (item && interestSelect) {
-      interestSelect.value = item.interest;
-    }
-  });
-
-  fdeApplyBtn?.addEventListener("click", () => {
-    if (interestSelect) {
-      interestSelect.value = "Team training";
-    }
   });
 
   renderFilters();
@@ -376,21 +396,20 @@
 
   document.querySelectorAll("[data-filter], [data-service]").forEach((link) => {
     link.addEventListener("click", () => {
-      const filterVal = link.getAttribute("data-filter");
-      const serviceVal = link.getAttribute("data-service");
-
-      if (filterVal) {
-        activeCategory = filterVal;
-        const firstIdx = SERVICES.findIndex((s) => filterVal === "All" || s.cat === filterVal);
-        if (firstIdx !== -1) activeServiceIndex = firstIdx;
+      const filter = link.getAttribute("data-filter");
+      const serviceName = link.getAttribute("data-service");
+      if (filter) {
+        activeCategory = filter;
+        const firstIndex = SERVICES.findIndex((service) => filter === "All" || service.cat === filter);
+        if (firstIndex !== -1) activeServiceIndex = firstIndex;
         renderFilters();
         renderServicesGrid();
         updateSpotlight();
-      } else if (serviceVal) {
-        const idx = SERVICES.findIndex((s) => s.title.toLowerCase() === serviceVal.toLowerCase());
-        if (idx !== -1) {
+      } else if (serviceName) {
+        const serviceIndex = SERVICES.findIndex((service) => service.title.toLowerCase() === serviceName.toLowerCase());
+        if (serviceIndex !== -1) {
           activeCategory = "All";
-          activeServiceIndex = idx;
+          activeServiceIndex = serviceIndex;
           renderFilters();
           renderServicesGrid();
           updateSpotlight();
@@ -415,52 +434,140 @@
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-
     let currentId = "";
     const offset = window.scrollY + 140;
-    for (const sec of trackedSections) {
-      if (offset >= sec.offsetTop) {
-        currentId = sec.id;
-      }
-    }
-
-    navLinks.forEach((a) => {
-      const target = a.getAttribute("data-nav-target");
-      const isMatch = Boolean(currentId && target === currentId);
-      // Keep "Services" highlighted rather than both "Agents" & "Services"
-      const isPrimaryServices = a.getAttribute("data-filter") === "Agents";
-      a.classList.toggle("is-active", isMatch && !isPrimaryServices);
+    trackedSections.forEach((section) => {
+      if (offset >= section.offsetTop) currentId = section.id;
+    });
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("data-nav-target") === currentId;
+      const isAgentFilter = link.getAttribute("data-filter") === "Agents";
+      link.classList.toggle("is-active", active && !isAgentFilter);
     });
   }
 
   window.addEventListener("scroll", updateScrollUI, { passive: true });
   updateScrollUI();
-
-  backToTopBtn?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  backToTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   /* ------------------------------------------------------------------------
      Contact Form Submission
      ------------------------------------------------------------------------ */
-  const demoForm = document.getElementById("demoForm");
-  const formSuccess = document.getElementById("formSuccess");
-  const successTitle = document.getElementById("successTitle");
-  const resetFormBtn = document.getElementById("resetFormBtn");
+  const workflowForm = document.getElementById("workflowForm");
+  const workflowComplete = document.getElementById("workflowComplete");
+  const workflowStatus = document.getElementById("workflowStatus");
+  const whatsappHandoff = document.getElementById("whatsappHandoff");
+  const workflowPhone = document.getElementById("workflowPhone");
+  const workflowSteps = Array.from(document.querySelectorAll("[data-workflow-step]"));
+  const workflowProgress = Array.from(document.querySelectorAll("[data-progress-step]"));
+  let activeWorkflowStep = 1;
 
-  demoForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const formData = new FormData(demoForm);
-    const name = String(formData.get("name") || "").trim() || "there";
-    if (successTitle) successTitle.textContent = `Thanks, ${name}.`;
-    demoForm.hidden = true;
-    formSuccess.removeAttribute("hidden");
+  function updateWorkflowStep(step) {
+    activeWorkflowStep = step;
+    workflowSteps.forEach((element) => {
+      element.hidden = Number(element.getAttribute("data-workflow-step")) !== step;
+    });
+    workflowProgress.forEach((element) => {
+      const current = Number(element.getAttribute("data-progress-step")) === step;
+      element.classList.toggle("is-current", current);
+      if (current) element.setAttribute("aria-current", "step");
+      else element.removeAttribute("aria-current");
+    });
+    workflowForm?.querySelector(`[data-workflow-step="${step}"] legend`)?.focus();
+  }
+
+  workflowForm?.querySelectorAll("input[type='radio']").forEach((input) => {
+    input.addEventListener("change", () => {
+      const next = input.closest("[data-workflow-step]")?.querySelector("[data-workflow-next]");
+      if (next) next.disabled = false;
+    });
+  });
+  workflowForm?.querySelectorAll("[data-workflow-next]").forEach((button) => {
+    button.addEventListener("click", () => updateWorkflowStep(activeWorkflowStep + 1));
+  });
+  workflowForm?.querySelectorAll("[data-workflow-back]").forEach((button) => {
+    button.addEventListener("click", () => updateWorkflowStep(activeWorkflowStep - 1));
   });
 
-  resetFormBtn?.addEventListener("click", () => {
-    demoForm.reset();
-    formSuccess.setAttribute("hidden", "");
-    demoForm.hidden = false;
+  workflowPhone?.addEventListener("input", () => {
+    const digits = workflowPhone.value.replace(/\D/g, "");
+    workflowPhone.setCustomValidity(digits.length > 0 && digits.length < 7 ? "Enter at least 7 digits for your phone number." : "");
+  });
+
+  function setWorkflowStatus(message, state = "") {
+    if (!workflowStatus) return;
+    workflowStatus.textContent = message;
+    workflowStatus.classList.toggle("is-error", state === "error");
+    workflowStatus.classList.toggle("is-success", state === "success");
+  }
+
+  function makeWhatsAppUrl(number, payload) {
+    const digits = number.replace(/\D/g, "");
+    if (!digits) return "";
+    const message = [
+      "Hi Brand Monk AI, I would like to scope a workflow.",
+      `Channel: ${payload.channel}`,
+      `Daily enquiries: ${payload.dailyVolume}`,
+      `Phone: ${payload.phone}`,
+    ].join("\n");
+    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  }
+
+  workflowForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (workflowPhone) {
+      const digits = workflowPhone.value.replace(/\D/g, "");
+      workflowPhone.setCustomValidity(digits.length > 0 && digits.length < 7 ? "Enter at least 7 digits for your phone number." : "");
+    }
+    if (!workflowForm.reportValidity()) return;
+
+    const formData = new FormData(workflowForm);
+    const payload = {
+      channel: String(formData.get("channel") || ""),
+      dailyVolume: String(formData.get("dailyVolume") || ""),
+      phone: String(formData.get("phone") || "").trim(),
+      submittedAt: new Date().toISOString(),
+    };
+    const webhookUrl = workflowForm.dataset.webhookUrl?.trim() || "";
+    const whatsappUrl = makeWhatsAppUrl(workflowForm.dataset.whatsappNumber || "", payload);
+    const submitButton = workflowForm.querySelector("[type='submit']");
+
+    if (whatsappHandoff && whatsappUrl) {
+      whatsappHandoff.href = whatsappUrl;
+      whatsappHandoff.hidden = false;
+    }
+    if (!webhookUrl) {
+      if (whatsappUrl) {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        setWorkflowStatus("No webhook is connected. WhatsApp opened with a prepared handoff; tap Send there.", "success");
+      } else {
+        setWorkflowStatus("This form is not connected yet. Add a webhook URL or WhatsApp number to start receiving requests.", "error");
+      }
+      return;
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+    }
+    setWorkflowStatus("Sending your workflow scope...");
+    try {
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("Webhook rejected the request");
+      workflowForm.hidden = true;
+      workflowComplete?.removeAttribute("hidden");
+    } catch {
+      setWorkflowStatus("We couldn't send that just now. Please try again or continue in WhatsApp.", "error");
+    } finally {
+      if (submitButton && !workflowForm.hidden) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Send my workflow <span aria-hidden="true">→</span>';
+      }
+    }
   });
 
   /* ------------------------------------------------------------------------
@@ -471,8 +578,7 @@
   const legalCloseBtn = document.getElementById("legalCloseBtn");
   const legalTitle = document.getElementById("legalModalTitle");
   const legalBody = document.getElementById("legalModalBody");
-
-  const LEGAL_COPY = {
+  const legalCopy = {
     privacy: {
       title: "Privacy",
       body: "Your details stay with Brand Monk AI and are used solely to respond to your demo request or service enquiry. We never sell or share your contact information with third parties.",
@@ -486,46 +592,37 @@
   function closeLegalModal() {
     legalModal?.setAttribute("hidden", "");
   }
-
-  document.querySelectorAll("[data-legal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-legal");
-      const entry = LEGAL_COPY[key];
+  document.querySelectorAll("[data-legal]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const entry = legalCopy[button.getAttribute("data-legal")];
       if (!entry || !legalModal) return;
       legalTitle.textContent = entry.title;
       legalBody.textContent = entry.body;
       legalModal.removeAttribute("hidden");
     });
   });
-
   legalBackdrop?.addEventListener("click", closeLegalModal);
   legalCloseBtn?.addEventListener("click", closeLegalModal);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && legalModal && !legalModal.hasAttribute("hidden")) {
-      closeLegalModal();
-    }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && legalModal && !legalModal.hasAttribute("hidden")) closeLegalModal();
   });
 
   /* ------------------------------------------------------------------------
      Scroll Reveal Observer
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll(".bm-reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const delay = entry.target.getAttribute("data-delay");
-            if (delay) entry.target.style.transitionDelay = `${delay}ms`;
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    revealEls.forEach((el) => io.observe(el));
+  if ("IntersectionObserver" in window && document.visibilityState !== "hidden") {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const delay = entry.target.getAttribute("data-delay");
+        if (delay) entry.target.style.transitionDelay = `${delay}ms`;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach((element) => observer.observe(element));
   } else {
-    revealEls.forEach((el) => el.classList.add("is-in"));
+    revealEls.forEach((element) => element.classList.add("is-in"));
   }
 })();

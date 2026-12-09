@@ -1,17 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brand Monk AI — AI agents that work for your business</title>
-  <meta name="description" content="AI agents that reply to every enquiry in seconds and chase every payment. Automation, content & video, custom builds, and FDE training." />
+  <meta name="description"
+    content="AI agents that reply to every enquiry in seconds and chase every payment. Automation, content & video, custom builds, and FDE training." />
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body id="top">
+  <div class="intro-loader" id="introLoader" aria-hidden="true">
+    <div class="intro-loader-stage">
+      <div id="introRobotMount" class="intro-robot-mount"></div>
+      <span class="intro-loader-label">BRAND MONK AI</span>
+    </div>
+  </div>
+
   <!-- ===================== TOP IN-PAGE NAVIGATION ===================== -->
   <header class="bm-header bm-slide-down" style="--d: 40ms">
     <div class="bm-header-inner">
@@ -28,7 +40,8 @@
 
       <div class="bm-header-actions">
         <a href="#contact" class="bm-pixel-btn bm-btn-dark bm-nav-cta">Get free demo</a>
-        <button type="button" class="bm-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <button type="button" class="bm-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -55,19 +68,20 @@
       <div class="bm-beam" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <a href="#services" class="hero-badge bm-enter-left" style="--d: 120ms">
+        <a href="#services" class="hero-badge bm-enter" style="--d: 120ms">
           <span class="hero-badge-tag">NEW</span>
           <span>Your AI staff works the night shift</span>
           <span aria-hidden="true">→</span>
         </a>
 
         <h1 class="hero-title font-pixel">
-          <span class="bm-enter-left block" style="--d: 200ms">Hire your AI employee.</span>
-          <span class="bm-enter-right block text-accent" style="--d: 280ms">Works while you sleep.</span>
+          <span class="bm-enter block" style="--d: 200ms">Hire your AI employee.</span>
+          <span class="bm-enter block text-accent" style="--d: 280ms">Works while you sleep.</span>
         </h1>
 
         <p class="hero-subtitle bm-enter" style="--d: 360ms">
-          AI agents that reply to every enquiry in seconds and chase every payment. Every hour you wait, a customer goes to whoever answered first.
+          AI agents that reply to every enquiry in seconds and chase every payment. Every hour you wait, a customer goes
+          to whoever answered first.
         </p>
 
         <div class="hero-ctas bm-enter" style="--d: 440ms">
@@ -82,11 +96,30 @@
         </ul>
       </div>
 
-      <div class="hero-robot-stage">
-        <button type="button" id="heroRobotBtn" class="hero-robot-btn bm-rise" aria-label="Poke the Brand Monk AI robot">
-          <div class="bm-bubble" id="heroBubble" aria-hidden="true">Hi!</div>
-          <div id="heroRobotMount" class="robot-mount"></div>
-        </button>
+      <div class="hero-demo-wrap bm-enter" style="--d: 180ms">
+        <section class="hero-demo" aria-labelledby="heroDemoTitle">
+          <header class="demo-head">
+            <div class="demo-contact">
+              <span class="demo-avatar" aria-hidden="true">BM</span>
+              <span>
+                <strong id="heroDemoTitle">Brand Monk Assistant</strong>
+                <small><span class="live-dot" aria-hidden="true"></span>Online now</small>
+              </span>
+            </div>
+            <span class="demo-channel">WEB ENQUIRY</span>
+          </header>
+          <div class="demo-thread" id="demoThread" aria-live="polite" aria-label="Sample enquiry conversation">
+            <p class="demo-day-label">TODAY · SAMPLE CONVERSATION</p>
+            <div class="demo-intro">See how an enquiry becomes a qualified booking.</div>
+          </div>
+          <footer class="demo-controls">
+            <p id="demoStatus" class="demo-status">A complete lead handoff, in about 2 seconds.</p>
+            <button type="button" id="sendTestEnquiry" class="bm-pixel-btn is-primary demo-send">
+              <span>Send test enquiry</span><span aria-hidden="true">→</span>
+            </button>
+          </footer>
+        </section>
+        <p class="demo-caption"><span aria-hidden="true">↗</span> A real workflow preview, not a video.</p>
       </div>
     </div>
   </section>
@@ -94,72 +127,69 @@
   <!-- ===================== SECTION 2: SERVICES ===================== -->
   <section id="services" class="page-band band-white">
     <div class="section-shell">
-    <div class="section-head bm-reveal bm-slide-up">
-      <p class="eyebrow font-pixel">Services</p>
-      <h2 class="section-title font-pixel">
-        Every AI service you need.
-        <span class="block text-accent">One team, one place.</span>
-      </h2>
-      <p class="section-desc">
-        Agents, automation, content and video, custom builds and training. Pick a service to see what it covers.
-      </p>
-    </div>
-
-    <!-- Interactive Spotlight Showcase Card -->
-    <div class="spotlight-card bm-reveal bm-slide-up" data-delay="80">
-      <div class="bm-grid" aria-hidden="true"></div>
-      <div class="spotlight-robot-col bm-reveal bm-slide-left" data-delay="140">
-        <button type="button" id="spotlightRobotBtn" class="spotlight-robot-btn" aria-label="Poke the Brand Monk AI robot">
-          <div id="spotlightRobotMount" class="robot-mount"></div>
-        </button>
-      </div>
-      <div class="spotlight-info-col bm-reveal bm-slide-right" data-delay="180" id="spotlightContent">
-        <p class="eyebrow font-pixel" id="spotlightCat">AI AGENTS</p>
-        <h3 class="spotlight-title font-display" id="spotlightTitle">AI chatbots</h3>
-        <p class="spotlight-blurb" id="spotlightBlurb">
-          Reply to customers on your website, WhatsApp and Instagram, 24/7.
+      <div class="section-head bm-reveal bm-slide-up">
+        <p class="eyebrow font-pixel">Services</p>
+        <h2 class="section-title font-pixel">
+          Every AI service you need.
+          <span class="block text-accent">One team, one place.</span>
+        </h2>
+        <p class="section-desc">
+          Agents, automation, content and video, custom builds and training. Pick a service to see what it covers.
         </p>
-        <a href="#contact" id="spotlightAskBtn" class="bm-pixel-btn bm-btn-outline font-pixel spotlight-btn">
-          Ask us about this →
-        </a>
       </div>
-    </div>
 
-    <!-- Search + Filter Tabs -->
-    <div class="services-toolbar bm-reveal bm-slide-left">
-      <div class="service-search-wrap">
-        <input
-          type="search"
-          id="serviceSearch"
-          class="service-search-input"
-          placeholder="Search 22 AI services (e.g. WhatsApp, invoice, video)..."
-          aria-label="Search AI services"
-        />
-        <button type="button" id="serviceSearchClear" class="service-search-clear" hidden aria-label="Clear service search">Clear</button>
+      <!-- Interactive Spotlight Showcase Card -->
+      <div class="spotlight-card bm-reveal bm-slide-up" data-delay="80">
+        <div class="bm-grid" aria-hidden="true"></div>
+        <div class="spotlight-robot-col bm-reveal bm-slide-left" data-delay="140">
+          <button type="button" id="spotlightRobotBtn" class="spotlight-robot-btn"
+            aria-label="Poke the Brand Monk AI robot">
+            <div id="spotlightRobotMount" class="robot-mount"></div>
+          </button>
+        </div>
+        <div class="spotlight-info-col bm-reveal bm-slide-right" data-delay="180" id="spotlightContent">
+          <p class="eyebrow font-pixel" id="spotlightCat">AI AGENTS</p>
+          <h3 class="spotlight-title font-display" id="spotlightTitle">AI chatbots</h3>
+          <p class="spotlight-blurb" id="spotlightBlurb">
+            Reply to customers on your website, WhatsApp and Instagram, 24/7.
+          </p>
+          <a href="#contact" id="spotlightAskBtn" class="bm-pixel-btn bm-btn-outline font-pixel spotlight-btn">
+            Ask us about this →
+          </a>
+        </div>
       </div>
-      <div class="filter-tabs" role="tablist" aria-label="Service categories" id="serviceFilters">
+
+      <!-- Search + Filter Tabs -->
+      <div class="services-toolbar bm-reveal bm-slide-left">
+        <div class="service-search-wrap">
+          <input type="search" id="serviceSearch" class="service-search-input"
+            placeholder="Search 22 AI services (e.g. WhatsApp, invoice, video)..." aria-label="Search AI services" />
+          <button type="button" id="serviceSearchClear" class="service-search-clear" hidden
+            aria-label="Clear service search">Clear</button>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Service categories" id="serviceFilters">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- 22 Services Grid -->
+      <div class="services-grid bm-reveal bm-slide-up" id="servicesGrid">
         <!-- Populated by script.js -->
       </div>
-    </div>
+      <p class="services-empty" id="servicesEmpty" hidden>
+        No matching services found. Try clearing your search or choosing another category.
+      </p>
 
-    <!-- 22 Services Grid -->
-    <div class="services-grid bm-reveal bm-slide-up" id="servicesGrid">
-      <!-- Populated by script.js -->
-    </div>
-    <p class="services-empty" id="servicesEmpty" hidden>
-      No matching services found. Try clearing your search or switching back to "All services".
-    </p>
-
-    <!-- Bottom Custom Workflow Banner -->
-    <div class="custom-banner bm-reveal bm-slide-right">
-      <div>
-        <p class="custom-banner-title font-display">Don't see your service?</p>
-        <p class="custom-banner-desc">
-          Tell us the task. If it can be done with AI, we'll scope it and build it.
-        </p>
+      <!-- Bottom Custom Workflow Banner -->
+      <div class="custom-banner bm-reveal bm-slide-right">
+        <div>
+          <p class="custom-banner-title font-display">Don't see your service?</p>
+          <p class="custom-banner-desc">
+            Tell us the task. If it can be done with AI, we'll scope it and build it.
+          </p>
+        </div>
+        <a href="#contact" class="bm-pixel-btn bm-btn-outline font-pixel shrink-0">Tell us your workflow →</a>
       </div>
-      <a href="#contact" class="bm-pixel-btn bm-btn-outline font-pixel shrink-0">Tell us your workflow →</a>
-    </div>
     </div>
   </section>
 
@@ -183,28 +213,32 @@
             <span class="step-num font-pixel">01</span>
             <div>
               <h3 class="fde-module-title font-display">AI Foundations &amp; LLM APIs</h3>
-              <p class="fde-module-desc">Prompt architecture, tool calling, structured outputs, and model evaluation in production.</p>
+              <p class="fde-module-desc">Prompt architecture, tool calling, structured outputs, and model evaluation in
+                production.</p>
             </div>
           </li>
           <li class="fde-module bm-reveal bm-slide-left" data-delay="120">
             <span class="step-num font-pixel">02</span>
             <div>
               <h3 class="fde-module-title font-display">Agentic Workflows &amp; Automation</h3>
-              <p class="fde-module-desc">Multi-step agents across WhatsApp, voice, CRM, email, and payment follow-ups.</p>
+              <p class="fde-module-desc">Multi-step agents across WhatsApp, voice, CRM, email, and payment follow-ups.
+              </p>
             </div>
           </li>
           <li class="fde-module bm-reveal bm-slide-left" data-delay="180">
             <span class="step-num font-pixel">03</span>
             <div>
               <h3 class="fde-module-title font-display">RAG &amp; Document Intelligence</h3>
-              <p class="fde-module-desc">Private knowledge assistants over PDFs, policies, invoices, and internal company data.</p>
+              <p class="fde-module-desc">Private knowledge assistants over PDFs, policies, invoices, and internal
+                company data.</p>
             </div>
           </li>
           <li class="fde-module bm-reveal bm-slide-left" data-delay="240">
             <span class="step-num font-pixel">04</span>
             <div>
               <h3 class="fde-module-title font-display">Live Client Deployment</h3>
-              <p class="fde-module-desc">Scope business problems, ship end-to-end builds, and hand over tested systems.</p>
+              <p class="fde-module-desc">Scope business problems, ship end-to-end builds, and hand over tested systems.
+              </p>
             </div>
           </li>
         </ol>
@@ -230,7 +264,8 @@
               <dd class="font-display">Production AI Portfolio</dd>
             </div>
           </dl>
-          <a href="#contact" id="fdeApplyBtn" class="bm-pixel-btn is-primary font-pixel fde-cta">Enquire about FDE Course →</a>
+          <a href="#contact" id="fdeApplyBtn" class="bm-pixel-btn is-primary font-pixel fde-cta">Enquire about FDE
+            Course →</a>
         </div>
       </div>
     </div>
@@ -248,7 +283,8 @@
           </h2>
         </div>
         <p class="about-lead bm-reveal bm-slide-right" data-delay="100">
-          Brand Monk AI builds dependable AI staff that take over repetitive enquiries, follow-ups, content, and back-office work—so small and growing teams move faster without hiring overhead.
+          Brand Monk AI builds dependable AI staff that take over repetitive enquiries, follow-ups, content, and
+          back-office work—so small and growing teams move faster without hiring overhead.
         </p>
       </div>
 
@@ -256,17 +292,20 @@
         <article class="about-pillar bm-reveal bm-slide-up" data-delay="60">
           <span class="service-num">01</span>
           <h3 class="about-pillar-title font-display">Seconds, not hours</h3>
-          <p class="about-pillar-desc">Every WhatsApp message, web chat, or call gets an accurate reply immediately—even overnight.</p>
+          <p class="about-pillar-desc">Every WhatsApp message, web chat, or call gets an accurate reply immediately—even
+            overnight.</p>
         </article>
         <article class="about-pillar bm-reveal bm-slide-up" data-delay="140">
           <span class="service-num">02</span>
           <h3 class="about-pillar-title font-display">Fits your existing tools</h3>
-          <p class="about-pillar-desc">We connect AI agents directly to your sheets, CRM, documents, and billing workflows.</p>
+          <p class="about-pillar-desc">We connect AI agents directly to your sheets, CRM, documents, and billing
+            workflows.</p>
         </article>
         <article class="about-pillar bm-reveal bm-slide-up" data-delay="220">
           <span class="service-num">03</span>
           <h3 class="about-pillar-title font-display">Zero tech jargon</h3>
-          <p class="about-pillar-desc">Start with a free workflow demo, see what works, and launch only when you are ready.</p>
+          <p class="about-pillar-desc">Start with a free workflow demo, see what works, and launch only when you are
+            ready.</p>
         </article>
       </div>
     </div>
@@ -275,93 +314,117 @@
   <!-- ===================== SECTION 5: CONTACT ===================== -->
   <section id="contact" class="page-band band-grey">
     <div class="section-shell contact-section">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <p class="eyebrow font-pixel bm-reveal bm-slide-left">Contact</p>
-        <h2 class="section-title font-pixel contact-title bm-reveal bm-slide-left" data-delay="80">
-          Book your free demo.
-          <span class="block text-accent">We start with your workflow.</span>
-        </h2>
-        <p class="contact-lead bm-reveal bm-slide-left" data-delay="140">
-          Tell us where your time goes. We'll show you which parts an AI agent can take over, before you commit to anything.
-        </p>
-
-        <ol class="steps-list">
-          <li class="step-item bm-reveal bm-slide-left" data-delay="180">
-            <span class="step-num font-pixel">01</span>
-            <div>
-              <span class="step-title font-display">Tell us about your business</span>
-              <span class="step-desc">A few lines about what you do and where your time goes.</span>
-            </div>
-          </li>
-          <li class="step-item bm-reveal bm-slide-left" data-delay="260">
-            <span class="step-num font-pixel">02</span>
-            <div>
-              <span class="step-title font-display">We map what can be automated</span>
-              <span class="step-desc">We show you which tasks an AI agent can take over.</span>
-            </div>
-          </li>
-          <li class="step-item bm-reveal bm-slide-left" data-delay="340">
-            <span class="step-num font-pixel">03</span>
-            <div>
-              <span class="step-title font-display">You decide, we build</span>
-              <span class="step-desc">Nothing starts until you say so.</span>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="contact-card bm-reveal bm-slide-right" data-delay="120">
-        <form id="demoForm" class="contact-form">
-          <div class="form-field">
-            <label for="c-name">Your name</label>
-            <input id="c-name" name="name" type="text" required autocomplete="name" placeholder="Full name" />
-          </div>
-          <div class="form-field">
-            <label for="c-business">Business name</label>
-            <input id="c-business" name="business" type="text" autocomplete="organization" placeholder="Your business" />
-          </div>
-          <div class="form-field">
-            <label for="c-phone">Phone or WhatsApp</label>
-            <input id="c-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91" />
-          </div>
-          <div class="form-field">
-            <label for="c-email">Email (optional)</label>
-            <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" />
-          </div>
-          <div class="form-field form-span-2">
-            <label for="c-interest">What do you want help with?</label>
-            <select id="c-interest" name="interest">
-              <option value="" disabled selected>Choose one</option>
-              <option value="AI chatbots & voice agents">AI chatbots &amp; voice agents</option>
-              <option value="Workflow automation">Workflow automation</option>
-              <option value="AI video & content">AI video &amp; content</option>
-              <option value="CRM & sales follow-up">CRM &amp; sales follow-up</option>
-              <option value="Custom AI build">Custom AI build</option>
-              <option value="Team training">Team training</option>
-              <option value="Not sure yet">Not sure yet</option>
-            </select>
-          </div>
-          <div class="form-field form-span-2">
-            <label for="c-message">Anything else? (optional)</label>
-            <textarea id="c-message" name="message" rows="3" placeholder="For example: we answer 200 WhatsApp enquiries a day."></textarea>
-          </div>
-          <div class="form-span-2">
-            <button type="submit" class="bm-pixel-btn is-primary font-pixel form-submit">Claim my free demo →</button>
-            <p class="form-note">Free demo, no commitment. We only use your details to reply to you.</p>
-          </div>
-        </form>
-
-        <div id="formSuccess" class="form-success" hidden>
-          <p class="eyebrow font-pixel">Request received</p>
-          <h3 class="success-title font-display" id="successTitle">Thanks, there.</h3>
-          <p class="success-desc">
-            We'll reach out to book your free demo. Your details stay with us and are used only to reply to you.
+      <div class="contact-grid">
+        <div class="contact-left">
+          <p class="eyebrow font-pixel bm-reveal bm-slide-left">Contact</p>
+          <h2 class="section-title font-pixel contact-title bm-reveal bm-slide-left" data-delay="80">
+            Scope your workflow.
+            <span class="block text-accent">Three quick steps.</span>
+          </h2>
+          <p class="contact-lead bm-reveal bm-slide-left" data-delay="140">
+            Tell us where enquiries arrive and how many you handle. We’ll shape a useful first conversation around your
+            real workload.
           </p>
-          <button type="button" id="resetFormBtn" class="reset-btn font-pixel">Send another request</button>
+
+          <ol class="steps-list">
+            <li class="step-item bm-reveal bm-slide-left" data-delay="180">
+              <span class="step-num font-pixel">01</span>
+              <div>
+                <span class="step-title font-display">Pick your channel</span>
+                <span class="step-desc">Choose the place enquiries reach you first.</span>
+              </div>
+            </li>
+            <li class="step-item bm-reveal bm-slide-left" data-delay="260">
+              <span class="step-num font-pixel">02</span>
+              <div>
+                <span class="step-title font-display">Set your daily volume</span>
+                <span class="step-desc">A range is enough to get started.</span>
+              </div>
+            </li>
+            <li class="step-item bm-reveal bm-slide-left" data-delay="340">
+              <span class="step-num font-pixel">03</span>
+              <div>
+                <span class="step-title font-display">Share a contact number</span>
+                <span class="step-desc">We’ll reply with a practical next step. No commitment.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="contact-card bm-reveal bm-slide-right" data-delay="120">
+          <form id="workflowForm" class="workflow-form" data-webhook-url="" data-whatsapp-number="">
+            <div class="workflow-progress" aria-label="Workflow scope progress">
+              <span class="workflow-progress-step is-current" data-progress-step="1"
+                aria-current="step"><b>01</b><span>Channel</span></span>
+              <span class="workflow-progress-step" data-progress-step="2"><b>02</b><span>Volume</span></span>
+              <span class="workflow-progress-step" data-progress-step="3"><b>03</b><span>Contact</span></span>
+            </div>
+
+            <fieldset class="workflow-step" data-workflow-step="1">
+              <legend tabindex="-1">Where do most enquiries arrive?</legend>
+              <p class="workflow-hint">Choose one channel to start with.</p>
+              <div class="workflow-options">
+                <label class="workflow-option"><input type="radio" name="channel"
+                    value="WhatsApp"><span>WhatsApp</span></label>
+                <label class="workflow-option"><input type="radio" name="channel"
+                    value="Website"><span>Website</span></label>
+                <label class="workflow-option"><input type="radio" name="channel"
+                    value="Instagram"><span>Instagram</span></label>
+                <label class="workflow-option"><input type="radio" name="channel" value="Phone calls"><span>Phone
+                    calls</span></label>
+              </div>
+              <button type="button" class="bm-pixel-btn is-primary workflow-next" data-workflow-next disabled>Continue
+                <span aria-hidden="true">→</span></button>
+            </fieldset>
+
+            <fieldset class="workflow-step" data-workflow-step="2" hidden>
+              <legend tabindex="-1">How many enquiries do you get each day?</legend>
+              <p class="workflow-hint">A rough estimate helps us size the workflow.</p>
+              <div class="workflow-options workflow-options-volume">
+                <label class="workflow-option"><input type="radio" name="dailyVolume"
+                    value="1-10"><span>1–10</span></label>
+                <label class="workflow-option"><input type="radio" name="dailyVolume"
+                    value="11-50"><span>11–50</span></label>
+                <label class="workflow-option"><input type="radio" name="dailyVolume"
+                    value="51-200"><span>51–200</span></label>
+                <label class="workflow-option"><input type="radio" name="dailyVolume"
+                    value="200+"><span>200+</span></label>
+              </div>
+              <div class="workflow-actions">
+                <button type="button" class="workflow-back" data-workflow-back>Back</button>
+                <button type="button" class="bm-pixel-btn is-primary workflow-next" data-workflow-next disabled>Continue
+                  <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="workflow-step" data-workflow-step="3" hidden>
+              <legend tabindex="-1">Where should we reach you?</legend>
+              <p class="workflow-hint">Use a number that can receive calls or WhatsApp messages.</p>
+              <div class="form-field workflow-phone-field">
+                <label for="workflowPhone">Phone or WhatsApp</label>
+                <input id="workflowPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+                  placeholder="+91 98765 43210">
+              </div>
+              <div class="workflow-actions">
+                <button type="button" class="workflow-back" data-workflow-back>Back</button>
+                <button type="submit" class="bm-pixel-btn is-primary workflow-submit">Send my workflow <span
+                    aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+            <p id="workflowStatus" class="workflow-status" role="status" aria-live="polite">Free demo, no commitment.
+              Your details are only used to reply.</p>
+          </form>
+          <a id="whatsappHandoff" class="bm-pixel-btn is-primary whatsapp-handoff" target="_blank"
+            rel="noopener noreferrer" hidden>Continue in WhatsApp <span aria-hidden="true">↗</span></a>
+
+          <div id="workflowComplete" class="form-success" hidden>
+            <p class="eyebrow font-pixel">Request received</p>
+            <h3 class="success-title font-display">Thanks, we have your workflow.</h3>
+            <p class="success-desc">We’ll review the channel and volume you shared, then contact you with a useful next
+              step.</p>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </section>
 
@@ -369,60 +432,61 @@
   <footer class="footer-wrap">
     <div class="bm-footer bm-reveal bm-slide-up">
       <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand bm-reveal bm-slide-left" data-delay="80">
-          <a href="#top" class="brand-link" aria-label="Brand Monk AI home">
-            <img src="./assets/logo-light.svg" alt="Brand Monk AI" width="162" height="85" class="brand-logo footer-logo" />
-          </a>
-          <p class="footer-tagline">AI agents that work for your business.</p>
+        <div class="footer-top">
+          <div class="footer-brand bm-reveal bm-slide-left" data-delay="80">
+            <a href="#top" class="brand-link" aria-label="Brand Monk AI home">
+              <img src="./assets/logo-light.svg" alt="Brand Monk AI" width="162" height="85"
+                class="brand-logo footer-logo" />
+            </a>
+            <p class="footer-tagline">AI agents that work for your business.</p>
+          </div>
+
+          <nav aria-label="Services">
+            <p class="footer-col-title font-pixel">Services</p>
+            <ul class="footer-links">
+              <li><a href="#services" data-filter="Agents">AI agents</a></li>
+              <li><a href="#services" data-filter="Automation">Automation</a></li>
+              <li><a href="#services" data-filter="Content">AI video</a></li>
+              <li><a href="#services" data-filter="Build">Custom builds</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Company">
+            <p class="footer-col-title font-pixel">Company</p>
+            <ul class="footer-links">
+              <li><a href="#about">About</a></li>
+              <li><a href="#fde-course">FDE Course</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Get started">
+            <p class="footer-col-title font-pixel">Get started</p>
+            <ul class="footer-links">
+              <li><a href="#contact">Book free demo</a></li>
+              <li><a href="#services" data-filter="All">See services</a></li>
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-label="Services">
-          <p class="footer-col-title font-pixel">Services</p>
-          <ul class="footer-links">
-            <li><a href="#services" data-filter="Agents">AI agents</a></li>
-            <li><a href="#services" data-filter="Automation">Automation</a></li>
-            <li><a href="#services" data-filter="Content">AI video</a></li>
-            <li><a href="#services" data-filter="Build">Custom builds</a></li>
-          </ul>
-        </nav>
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <p>© 2026 Brand Monk AI. All rights reserved.</p>
+            <p>Built in Coimbatore, Tamil Nadu.</p>
+            <p class="footer-legal">
+              <button type="button" class="legal-link" data-legal="privacy">Privacy</button>
+              <button type="button" class="legal-link" data-legal="terms">Terms</button>
+            </p>
+          </div>
 
-        <nav aria-label="Company">
-          <p class="footer-col-title font-pixel">Company</p>
-          <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#fde-course">FDE Course</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Get started">
-          <p class="footer-col-title font-pixel">Get started</p>
-          <ul class="footer-links">
-            <li><a href="#contact">Book free demo</a></li>
-            <li><a href="#services" data-filter="All">See services</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="footer-bottom">
-        <div class="footer-meta">
-          <p>© 2026 Brand Monk AI. All rights reserved.</p>
-          <p>Built in Coimbatore, Tamil Nadu.</p>
-          <p class="footer-legal">
-            <button type="button" class="legal-link" data-legal="privacy">Privacy</button>
-            <button type="button" class="legal-link" data-legal="terms">Terms</button>
-          </p>
-        </div>
-
-        <div class="footer-mascot">
-          <button type="button" id="backToTopBtn" class="back-to-top-btn font-pixel">Back to top ↑</button>
-          <div class="footer-robot-pair" aria-hidden="true">
-            <span class="font-pixel talk-soon">Talk soon.</span>
-            <div id="footerPixelRobot" class="footer-pixel-svg"></div>
+          <div class="footer-mascot">
+            <button type="button" id="backToTopBtn" class="back-to-top-btn font-pixel">Back to top ↑</button>
+            <div class="footer-robot-pair" aria-hidden="true">
+              <span class="font-pixel talk-soon">Talk soon.</span>
+              <div id="footerPixelRobot" class="footer-pixel-svg"></div>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
   </footer>
@@ -441,4 +505,5 @@
 
   <script src="./script.js"></script>
 </body>
+
 </html>
