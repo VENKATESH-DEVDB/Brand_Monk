@@ -85,7 +85,7 @@
         </p>
 
         <div class="hero-ctas bm-enter" style="--d: 440ms">
-          <a href="#contact" class="bm-pixel-btn is-primary font-pixel">Claim my free demo →</a>
+          <a href="#contact" class="bm-pixel-btn is-primary font-pixel">Request a free trial →</a>
           <a href="#services" class="bm-pixel-btn bm-btn-outline font-pixel">See agents at work</a>
         </div>
 
@@ -96,31 +96,6 @@
         </ul>
       </div>
 
-      <div class="hero-demo-wrap bm-enter" style="--d: 180ms">
-        <section class="hero-demo" aria-labelledby="heroDemoTitle">
-          <header class="demo-head">
-            <div class="demo-contact">
-              <span class="demo-avatar" aria-hidden="true">BM</span>
-              <span>
-                <strong id="heroDemoTitle">Brand Monk Assistant</strong>
-                <small><span class="live-dot" aria-hidden="true"></span>Online now</small>
-              </span>
-            </div>
-            <span class="demo-channel">WEB ENQUIRY</span>
-          </header>
-          <div class="demo-thread" id="demoThread" aria-live="polite" aria-label="Sample enquiry conversation">
-            <p class="demo-day-label">TODAY · SAMPLE CONVERSATION</p>
-            <div class="demo-intro">See how an enquiry becomes a qualified booking.</div>
-          </div>
-          <footer class="demo-controls">
-            <p id="demoStatus" class="demo-status">A complete lead handoff, in about 2 seconds.</p>
-            <button type="button" id="sendTestEnquiry" class="bm-pixel-btn is-primary demo-send">
-              <span>Send test enquiry</span><span aria-hidden="true">→</span>
-            </button>
-          </footer>
-        </section>
-        <p class="demo-caption"><span aria-hidden="true">↗</span> A real workflow preview, not a video.</p>
-      </div>
     </div>
   </section>
 
@@ -318,34 +293,26 @@
         <div class="contact-left">
           <p class="eyebrow font-pixel bm-reveal bm-slide-left">Contact</p>
           <h2 class="section-title font-pixel contact-title bm-reveal bm-slide-left" data-delay="80">
-            Scope your workflow.
-            <span class="block text-accent">Three quick steps.</span>
+            Book a trial.
+            <span class="block text-accent">Tell us what you need.</span>
           </h2>
           <p class="contact-lead bm-reveal bm-slide-left" data-delay="140">
-            Tell us where enquiries arrive and how many you handle. We’ll shape a useful first conversation around your
-            real workload.
+            Share how to reach you and what you want the AI agent to take care of. We’ll follow up about a guided trial.
           </p>
 
           <ol class="steps-list">
             <li class="step-item bm-reveal bm-slide-left" data-delay="180">
               <span class="step-num font-pixel">01</span>
               <div>
-                <span class="step-title font-display">Pick your channel</span>
-                <span class="step-desc">Choose the place enquiries reach you first.</span>
+                <span class="step-title font-display">Your contact details</span>
+                <span class="step-desc">Name, email, and a number where we can reach you.</span>
               </div>
             </li>
             <li class="step-item bm-reveal bm-slide-left" data-delay="260">
               <span class="step-num font-pixel">02</span>
               <div>
-                <span class="step-title font-display">Set your daily volume</span>
-                <span class="step-desc">A range is enough to get started.</span>
-              </div>
-            </li>
-            <li class="step-item bm-reveal bm-slide-left" data-delay="340">
-              <span class="step-num font-pixel">03</span>
-              <div>
-                <span class="step-title font-display">Share a contact number</span>
-                <span class="step-desc">We’ll reply with a practical next step. No commitment.</span>
+                <span class="step-title font-display">A little about the work</span>
+                <span class="step-desc">Describe the task you want an AI agent to handle.</span>
               </div>
             </li>
           </ol>
@@ -353,75 +320,85 @@
 
         <div class="contact-card bm-reveal bm-slide-right" data-delay="120">
           <form id="workflowForm" class="workflow-form" data-webhook-url="" data-whatsapp-number="">
-            <div class="workflow-progress" aria-label="Workflow scope progress">
+            <input type="hidden" name="requestType" value="trial">
+            <div class="workflow-progress" aria-label="Trial request progress">
               <span class="workflow-progress-step is-current" data-progress-step="1"
-                aria-current="step"><b>01</b><span>Channel</span></span>
-              <span class="workflow-progress-step" data-progress-step="2"><b>02</b><span>Volume</span></span>
-              <span class="workflow-progress-step" data-progress-step="3"><b>03</b><span>Contact</span></span>
+                aria-current="step"><b>01</b><span>Contact</span></span>
+              <span class="workflow-progress-step" data-progress-step="2"><b>02</b><span>Your work</span></span>
             </div>
 
             <fieldset class="workflow-step" data-workflow-step="1">
-              <legend tabindex="-1">Where do most enquiries arrive?</legend>
-              <p class="workflow-hint">Choose one channel to start with.</p>
-              <div class="workflow-options">
-                <label class="workflow-option"><input type="radio" name="channel"
-                    value="WhatsApp"><span>WhatsApp</span></label>
-                <label class="workflow-option"><input type="radio" name="channel"
-                    value="Website"><span>Website</span></label>
-                <label class="workflow-option"><input type="radio" name="channel"
-                    value="Instagram"><span>Instagram</span></label>
-                <label class="workflow-option"><input type="radio" name="channel" value="Phone calls"><span>Phone
-                    calls</span></label>
+              <legend tabindex="-1">How can we contact you?</legend>
+              <p class="workflow-hint">Add your details so we can arrange the trial.</p>
+              <div class="trial-contact-fields">
+                <div class="form-field">
+                  <label for="workflowName">Your name</label>
+                  <input id="workflowName" name="name" type="text" required autocomplete="name" placeholder="Full name">
+                </div>
+                <div class="form-field">
+                  <label for="workflowEmail">Email address</label>
+                  <input id="workflowEmail" name="email" type="email" required autocomplete="email"
+                    placeholder="you@company.com">
+                </div>
+                <div class="form-field">
+                  <label for="workflowPhone">Phone or WhatsApp</label>
+                  <input id="workflowPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+                    placeholder="+91 98765 43210">
+                </div>
               </div>
-              <button type="button" class="bm-pixel-btn is-primary workflow-next" data-workflow-next disabled>Continue
+              <button type="button" class="bm-pixel-btn is-primary workflow-next" data-workflow-next>Continue
                 <span aria-hidden="true">→</span></button>
             </fieldset>
 
             <fieldset class="workflow-step" data-workflow-step="2" hidden>
-              <legend tabindex="-1">How many enquiries do you get each day?</legend>
-              <p class="workflow-hint">A rough estimate helps us size the workflow.</p>
-              <div class="workflow-options workflow-options-volume">
-                <label class="workflow-option"><input type="radio" name="dailyVolume"
-                    value="1-10"><span>1–10</span></label>
-                <label class="workflow-option"><input type="radio" name="dailyVolume"
-                    value="11-50"><span>11–50</span></label>
-                <label class="workflow-option"><input type="radio" name="dailyVolume"
-                    value="51-200"><span>51–200</span></label>
-                <label class="workflow-option"><input type="radio" name="dailyVolume"
-                    value="200+"><span>200+</span></label>
+              <legend tabindex="-1">What work would you like help with?</legend>
+              <p class="workflow-hint">Tell us the repetitive task or customer request you want the AI agent to handle.
+              </p>
+              <div class="form-field">
+                <label for="workDescription">Describe the work</label>
+                <textarea id="workDescription" name="workDescription" required rows="4" maxlength="1200"
+                  placeholder="For example: reply to WhatsApp enquiries, qualify leads, and book appointments."></textarea>
+              </div>
+              <div class="trial-scope-extras">
+                <div class="form-field">
+                  <label for="workChannel">Main channel <span>(optional)</span></label>
+                  <select id="workChannel" name="channel">
+                    <option value="">Choose a channel</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Website">Website</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Phone calls">Phone calls</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="dailyVolume">Daily enquiries <span>(optional)</span></label>
+                  <select id="dailyVolume" name="dailyVolume">
+                    <option value="">Choose a range</option>
+                    <option value="1-10">1–10</option>
+                    <option value="11-50">11–50</option>
+                    <option value="51-200">51–200</option>
+                    <option value="200+">200+</option>
+                  </select>
+                </div>
               </div>
               <div class="workflow-actions">
                 <button type="button" class="workflow-back" data-workflow-back>Back</button>
-                <button type="button" class="bm-pixel-btn is-primary workflow-next" data-workflow-next disabled>Continue
-                  <span aria-hidden="true">→</span></button>
-              </div>
-            </fieldset>
-
-            <fieldset class="workflow-step" data-workflow-step="3" hidden>
-              <legend tabindex="-1">Where should we reach you?</legend>
-              <p class="workflow-hint">Use a number that can receive calls or WhatsApp messages.</p>
-              <div class="form-field workflow-phone-field">
-                <label for="workflowPhone">Phone or WhatsApp</label>
-                <input id="workflowPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
-                  placeholder="+91 98765 43210">
-              </div>
-              <div class="workflow-actions">
-                <button type="button" class="workflow-back" data-workflow-back>Back</button>
-                <button type="submit" class="bm-pixel-btn is-primary workflow-submit">Send my workflow <span
+                <button type="submit" class="bm-pixel-btn is-primary workflow-submit">Request a trial <span
                     aria-hidden="true">→</span></button>
               </div>
             </fieldset>
-            <p id="workflowStatus" class="workflow-status" role="status" aria-live="polite">Free demo, no commitment.
-              Your details are only used to reply.</p>
+            <p id="workflowStatus" class="workflow-status" role="status" aria-live="polite">Your details are only used
+              to arrange your trial.</p>
           </form>
           <a id="whatsappHandoff" class="bm-pixel-btn is-primary whatsapp-handoff" target="_blank"
             rel="noopener noreferrer" hidden>Continue in WhatsApp <span aria-hidden="true">↗</span></a>
 
           <div id="workflowComplete" class="form-success" hidden>
             <p class="eyebrow font-pixel">Request received</p>
-            <h3 class="success-title font-display">Thanks, we have your workflow.</h3>
-            <p class="success-desc">We’ll review the channel and volume you shared, then contact you with a useful next
-              step.</p>
+            <h3 class="success-title font-display">Thanks, your trial request is in.</h3>
+            <p class="success-desc">We’ll review the work you described and contact you to confirm an available time.
+            </p>
           </div>
         </div>
       </div>

@@ -180,59 +180,6 @@
   }
   spotlightRobotBtn?.addEventListener("click", () => triggerPoke(spotlightRobot));
 
-  const demoThread = document.getElementById("demoThread");
-  const demoStatus = document.getElementById("demoStatus");
-  const sendTestEnquiry = document.getElementById("sendTestEnquiry");
-  const demoButtonLabel = sendTestEnquiry?.querySelector("span");
-  const DEMO_MESSAGES = [
-    { type: "visitor", text: "Hi, I need a demo for automating our appointment enquiries. We get around 40 a day." },
-    { type: "agent", text: "Happy to help. Are those enquiries coming through WhatsApp, your website, or both?" },
-    { type: "visitor", text: "Mostly WhatsApp. Could someone show us how it would work?" },
-    { type: "agent", text: "Absolutely. I have the workflow and volume noted. I can hold a 15-minute walkthrough for Tuesday at 10:30." },
-  ];
-
-  function addDemoMessage(message) {
-    if (!demoThread) return;
-    const bubble = document.createElement("div");
-    bubble.className = `demo-message is-${message.type}`;
-    bubble.textContent = message.text;
-    const time = document.createElement("small");
-    time.textContent = message.type === "agent" ? "Brand Monk Assistant" : "New enquiry";
-    bubble.appendChild(time);
-    demoThread.appendChild(bubble);
-    demoThread.scrollTop = demoThread.scrollHeight;
-  }
-
-  function runDemoConversation() {
-    if (!demoThread || !sendTestEnquiry || !demoButtonLabel) return;
-    if (!sendTestEnquiry.disabled && demoButtonLabel.textContent === "Try another sample") {
-      demoThread.querySelectorAll(".demo-message").forEach((message) => message.remove());
-      if (demoStatus) demoStatus.textContent = "A complete lead handoff, in about 2 seconds.";
-      demoButtonLabel.textContent = "Send test enquiry";
-      return;
-    }
-
-    demoThread.querySelector(".demo-intro")?.remove();
-    sendTestEnquiry.disabled = true;
-    sendTestEnquiry.setAttribute("aria-busy", "true");
-    if (demoStatus) demoStatus.textContent = "Qualifying the enquiry and checking availability...";
-    if (demoButtonLabel) demoButtonLabel.textContent = "Working...";
-
-    DEMO_MESSAGES.forEach((message, index) => {
-      window.setTimeout(() => {
-        addDemoMessage(message);
-        if (index === DEMO_MESSAGES.length - 1) {
-          sendTestEnquiry.disabled = false;
-          sendTestEnquiry.removeAttribute("aria-busy");
-          demoButtonLabel.textContent = "Try another sample";
-          if (demoStatus) demoStatus.textContent = "Lead qualified · Tuesday, 10:30 walkthrough proposed.";
-        }
-      }, index * 560);
-    });
-  }
-
-  sendTestEnquiry?.addEventListener("click", runDemoConversation);
-
   /* ------------------------------------------------------------------------
      Services Interactive Filtering & Spotlight
      ------------------------------------------------------------------------ */
@@ -476,14 +423,17 @@
     workflowForm?.querySelector(`[data-workflow-step="${step}"] legend`)?.focus();
   }
 
-  workflowForm?.querySelectorAll("input[type='radio']").forEach((input) => {
-    input.addEventListener("change", () => {
-      const next = input.closest("[data-workflow-step]")?.querySelector("[data-workflow-next]");
-      if (next) next.disabled = false;
-    });
-  });
   workflowForm?.querySelectorAll("[data-workflow-next]").forEach((button) => {
-    button.addEventListener("click", () => updateWorkflowStep(activeWorkflowStep + 1));
+    button.addEventListener("click", () => {
+      const currentStep = workflowForm.querySelector(`[data-workflow-step="${activeWorkflowStep}"]`);
+      const requiredFields = Array.from(currentStep?.querySelectorAll("[required]") || []);
+      const invalidField = requiredFields.find((field) => !field.checkValidity());
+      if (invalidField) {
+        invalidField.reportValidity();
+        return;
+      }
+      updateWorkflowStep(activeWorkflowStep + 1);
+    });
   });
   workflowForm?.querySelectorAll("[data-workflow-back]").forEach((button) => {
     button.addEventListener("click", () => updateWorkflowStep(activeWorkflowStep - 1));
@@ -505,11 +455,14 @@
     const digits = number.replace(/\D/g, "");
     if (!digits) return "";
     const message = [
-      "Hi Brand Monk AI, I would like to scope a workflow.",
-      `Channel: ${payload.channel}`,
-      `Daily enquiries: ${payload.dailyVolume}`,
+      `Hi Brand Monk AI, I would like to ${payload.requestType === "trial" ? "book a trial" : "scope a workflow"}.`,
+      `Name: ${payload.name}`,
+      `Email: ${payload.email}`,
       `Phone: ${payload.phone}`,
-    ].join("\n");
+      `Work: ${payload.workDescription}`,
+      payload.channel ? `Main channel: ${payload.channel}` : "",
+      payload.dailyVolume ? `Daily enquiries: ${payload.dailyVolume}` : "",
+    ].filter(Boolean).join("\n");
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
   }
 
@@ -523,9 +476,13 @@
 
     const formData = new FormData(workflowForm);
     const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      workDescription: String(formData.get("workDescription") || "").trim(),
       channel: String(formData.get("channel") || ""),
       dailyVolume: String(formData.get("dailyVolume") || ""),
-      phone: String(formData.get("phone") || "").trim(),
+      requestType: String(formData.get("requestType") || "workflow-scope"),
       submittedAt: new Date().toISOString(),
     };
     const webhookUrl = workflowForm.dataset.webhookUrl?.trim() || "";
@@ -550,7 +507,7 @@
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
     }
-    setWorkflowStatus("Sending your workflow scope...");
+    setWorkflowStatus(payload.requestType === "trial" ? "Sending your trial request..." : "Sending your workflow scope...");
     try {
       const response = await fetch(webhookUrl, {
         method: "POST",
@@ -559,13 +516,19 @@
       });
       if (!response.ok) throw new Error("Webhook rejected the request");
       workflowForm.hidden = true;
+      if (workflowComplete && payload.requestType === "trial") {
+        const title = workflowComplete.querySelector(".success-title");
+        const description = workflowComplete.querySelector(".success-desc");
+        if (title) title.textContent = "Thanks, your trial request is in.";
+        if (description) description.textContent = "We’ll confirm an available time for your guided 15-minute walkthrough.";
+      }
       workflowComplete?.removeAttribute("hidden");
     } catch {
       setWorkflowStatus("We couldn't send that just now. Please try again or continue in WhatsApp.", "error");
     } finally {
       if (submitButton && !workflowForm.hidden) {
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Send my workflow <span aria-hidden="true">→</span>';
+        submitButton.innerHTML = 'Request a trial <span aria-hidden="true">→</span>';
       }
     }
   });
